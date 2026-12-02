@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Proprioceptive Interface — Gravity Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lab-stage" id="labStage">
+    <!-- 393 x 852 Mobile Canvas -->
+    <main class="phone-frame" id="phoneFrame">
+      <!-- Top Header Wash -->
+      <div class="header-wash" id="headerWash"></div>
+
+      <!-- Ambient Edge Lighting & Off-Card Tilt Indicators -->
+      <div class="edge-glow left" id="glowLeft"></div>
+      <div class="edge-glow right" id="glowRight"></div>
+      <div class="edge-glow top" id="glowTop"></div>
+
+      <div class="tilt-pill left" id="pillKeep">
+        <span class="pill-icon">✓</span> Kept
+      </div>
+      <div class="tilt-pill right" id="pillArchive">
+        <span class="pill-icon">⊟</span> Archived
+      </div>
+      <div class="tilt-pill top" id="pillPin">
+        <span class="pill-icon">+</span> Pinned
+      </div>
+      <div class="tilt-pill bottom" id="pillUndo">
+        <span class="pill-icon">⤾</span> Spill-Back Undo
+      </div>
+
+      <!-- Top Bar (Y = 58px, 20px margins) -->
+      <header class="top-bar">
+        <h1 class="artist-name">Zhang Yixing</h1>
+        <span class="deck-counter" id="deckCounter">01 / 12</span>
+      </header>
+
+      <!-- Card Deck Stack (X = 20px, Y = 132px, 353 x 478) -->
+      <section class="deck-stage" id="deckStage" aria-label="Album Gravity Deck">
+        <!-- Adjacent fanned cards injected dynamically by main.js -->
+        <div class="fan-layer" id="fanLayer"></div>
+
+        <!-- Primary Focal Card -->
+        <article class="album-card" id="activeCard">
+          <!-- 1:1 Album Artwork (329 x 329, 12px inset, 14px radius) -->
+          <div class="cover-art" id="coverArt">
+            <div class="cover-seal" id="coverSeal">闹天宫</div>
+            <div class="cover-silhouette" id="coverSilhouette"></div>
+            <div class="cover-stamp">
+              <span class="stamp-title" id="stampTitle">OTHER SIDE</span>
+              <span class="stamp-sub" id="stampSub">LAY ZHANG</span>
+            </div>
+          </div>
+
+          <!-- Title & Action Row (Y = 492px relative to screen) -->
+          <div class="meta-row">
+            <div class="meta-text">
+              <h2 class="album-title" id="albumTitle">Other Side</h2>
+              <p class="album-subtitle" id="albumSubtitle">Rock the Heavenly Palace (闹天宫) · 2025</p>
+            </div>
+
+            <div class="card-actions">
+              <button class="circle-btn" id="btnFav" type="button" aria-label="Favorite album">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z" />
+                </svg>
+              </button>
+              <button class="circle-btn" id="btnPin" type="button" aria-label="Pin album">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Single-Line Track Preview Strip (329 x 48) -->
+          <div class="track-strip" id="trackStrip">
+            <button class="play-btn" id="btnPlay" type="button" aria-label="Play preview">
+              <svg id="iconPlay" width="11" height="12" viewBox="0 0 11 12" fill="currentColor">
+                <path d="M1.5 1.1L9.8 6L1.5 10.9V1.1Z" />
+              </svg>
+              <svg id="iconPause" width="10" height="12" viewBox="0 0 10 12" fill="currentColor" hidden>
+                <rect x="1" y="1" width="2.8" height="10" rx="0.8" />
+                <rect x="6.2" y="1" width="2.8" height="10" rx="0.8" />
+              </svg>
+            </button>
+
+            <span class="track-label" id="trackLabel">02. Other Side</span>
+
+            <div class="scrubber" id="scrubber" role="slider" aria-label="Track progress" aria-valuemin="0" aria-valuemax="168" aria-valuenow="74">
+              <div class="scrubber-rail"></div>
+              <div class="scrubber-fill" id="scrubberFill"></div>
+              <div class="scrubber-knob" id="scrubberKnob"></div>
+            </div>
+
+            <span class="track-time" id="trackTime">01:14 / 02:48</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Global Bottom Navigation Dock (312 x 54 at Y = 762px) -->
+      <nav class="bottom-dock" aria-label="Primary Navigation">
+        <button class="dock-tab active" data-tab="albums" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+          </svg>
+          <span>Albums</span>
+        </button>
+
+        <button class="dock-tab" data-tab="songs" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span>Songs</span>
+        </button>
+
+        <button class="dock-tab" data-tab="artists" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="9" cy="10" r="1" fill="currentColor" />
+            <circle cx="15" cy="10" r="1" fill="currentColor" />
+            <path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2" />
+          </svg>
+          <span>Artists</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- Desktop / Mobile Sensor Control Pad (Outside the 393x852 Phone Frame) -->
+    <aside class="sensor-console" aria-label="Proprioceptive Sensor Controls">
+      <div class="console-header">
+        <span class="console-title">PROPRIOCEPTIVE SENSOR PAD</span>
+        <button class="gyro-btn" id="btnEnableGyro" type="button">Enable Device Gyro</button>
+      </div>
+
+      <div class="gyro-pad" id="gyroPad">
+        <div class="gyro-crosshair-x"></div>
+        <div class="gyro-crosshair-y"></div>
+        <div class="gyro-puck" id="gyroPuck"></div>
+        <span class="pad-label top">PITCH -25° (PIN)</span>
+        <span class="pad-label left">ROLL -25° (KEEP)</span>
+        <span class="pad-label right">ROLL +25° (ARCHIVE)</span>
+        <span class="pad-label bottom">PITCH +40° (UNDO)</span>
+      </div>
+
+      <div class="console-controls">
+        <label class="clutch-toggle">
+          <input type="checkbox" id="clutchLock" />
+          <span>Hold Thumb Clutch + Fan Batch</span>
+        </label>
+        <div class="telemetry-readout" id="telemetryReadout">
+          ROLL: 0.0° · PITCH: 0.0° · CLUTCH: OPEN
+        </div>
+      </div>
+
+      <p class="console-hint">
+        <strong>How to test:</strong> Hold & drag directly on the album card (or use the Sensor Pad / Arrow Keys). Hold <strong>Shift</strong> or toggle Clutch to fan out adjacent cards for batch sorting. Tilt backward (<strong>↓</strong>) for Spill-Back Undo.
+      </p>
+    </aside>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
