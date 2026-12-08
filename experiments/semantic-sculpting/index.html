@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semantic Sculpting — Mobile Study Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="mobile-stage">
+    <div class="phone-frame">
+      <!-- Mobile Gemini Header -->
+      <header class="m-header">
+        <div class="m-brand">
+          <span class="m-sparkle">✦</span>
+          <span class="m-title">Gemini</span>
+        </div>
+        <span class="m-badge">SEMANTIC SCULPT</span>
+      </header>
+
+      <!-- Scrollable Mobile Thread -->
+      <main class="m-thread">
+        <div class="m-user-wrap">
+          <div class="m-user-bubble">
+            Summarize & explain the Silk Road for history study notes.
+          </div>
+        </div>
+
+        <div class="m-model-wrap">
+          <div class="m-avatar">✦</div>
+          <div class="m-model-col">
+            <!-- Sculptable Study Card -->
+            <article class="m-card" id="sculptCard" data-state="balanced">
+              <div class="m-card-meta">
+                <span>HISTORY · EURASIA</span>
+                <span class="m-depth" id="depthLabel">BALANCED · 50%</span>
+              </div>
+
+              <h1 class="m-card-title">The Silk Road</h1>
+
+              <!-- Compact Mobile Route Diagram -->
+              <div class="m-diagram">
+                <svg viewBox="0 0 320 96" class="m-svg" aria-label="Silk Road Route Diagram">
+                  <path class="m-line primary" d="M 28 52 Q 110 26, 165 48 T 292 44" />
+                  <path class="m-line maritime" d="M 165 48 Q 220 84, 286 70" />
+                  <path class="m-line secondary" d="M 95 38 Q 160 14, 235 30" />
+
+                  <g class="m-node core">
+                    <circle cx="28" cy="52" r="3.5" />
+                    <text x="28" y="68" text-anchor="middle">Xi’an</text>
+                  </g>
+                  <g class="m-node core">
+                    <circle cx="292" cy="44" r="3.5" />
+                    <text x="292" y="60" text-anchor="middle">Antioch</text>
+                  </g>
+
+                  <g class="m-node mid">
+                    <circle cx="165" cy="48" r="3" />
+                    <text x="165" y="36" text-anchor="middle">Samarkand</text>
+                  </g>
+
+                  <g class="m-node detail">
+                    <text x="160" y="13" text-anchor="middle">Paper · Compass · Ideas</text>
+                    <text x="225" y="88" text-anchor="middle">Silk · Spices · Glass</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Card Text -->
+              <div class="m-copy" id="cardCopy">
+                <p>
+                  Linking hubs such as Chang’an (Xi’an), Samarkand, and Mediterranean ports, the Silk Road carried silk, spices, glass, metalwork, and horses across overland caravan and sea lanes. Most merchants traveled only segments of the journey, passing goods through oasis hubs.
+                </p>
+              </div>
+
+              <div class="m-hint">
+                Gesture zone: compress / expand coming next
+              </div>
+            </article>
+
+            <!-- Output Controls & Next Actions -->
+            <div class="m-actions">
+              <button class="m-btn" id="rerollBtn">↻ Reroll</button>
+              <button class="m-btn" id="undoBtn" disabled>⤾ Undo</button>
+              <button class="m-chip" id="nextTopicBtn">Next: Relay Trade →</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Mobile Bottom Input Bar -->
+      <footer class="m-composer">
+        <div class="m-input-pill">
+          <span>Ask Gemini or sculpt card...</span>
+          <span class="m-send">↑</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
